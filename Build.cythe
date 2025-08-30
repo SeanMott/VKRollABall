@@ -1,0 +1,26 @@
+/*
+Defines a build script for generating the Premake5 or Cmake scripts.
+
+What is Cythe? Cythe is a custom programming language that doubles as a way handle building.
+It supports including C++ and C code. And can use Cmake inside itself when used in building.
+*/
+
+//includes the libraries
+
+//the tools we need, override for cmake just in case you need it. Fun fact the Cmake on my PC is **permentally** messed up by WSL :)
+bool cmakeIsOverride = true;
+Filesystem.Path cmakeOverridePath = "C:/Program Files/CMake/bin/cmake.exe";
+if(!cmakeOverridePath.Exists()) {cmakeOverridePath = ""; cmakeIsOverride = false;}
+
+//downloads the libraries
+const Filesystem.Path librariesDir = Filesystem.GetCurrentDir();
+
+if()
+
+//builds each of the libraries
+
+//links them into the build
+
+//generate the visual studio
+
+//execute

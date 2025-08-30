@@ -1,0 +1,28 @@
+/*
+Build script for downloading/getting the Vulkan SDK and other smaller vulkan libraries
+*/
+
+//includes the modules of Cythe
+module Filesystem = #import("std:filesystem.cythe");
+module OS = #import("std:OS.cythe");
+module Error = #import("std:Error.cythe");
+module Logging = #import("std:logging.cythe");
+module Git = #import("std:git.cythe");
+
+//gets the latest Vulkan SDK or a override
+if(OS.GetCurrentOS() == OS.OSPlatform::Windows)
+{
+    const Filesystem.Path vulkanSDKDir = "C:/VulkanSDK";
+    if(!vulkanSDKDir.Exists())
+    {
+        Logging.LogFatalError("Failed to find Vulkan SDK, this must be installed for compiling this program!!!!", shouldPause = true);
+        return Error.ThrowError_Fatal("VK Roll A Ball - Building - Vulkan");
+    }
+}
+
+
+//gets VK Bootstrap
+
+//gets Volk
+
+//gets VMA
